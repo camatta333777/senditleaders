@@ -73,6 +73,10 @@ header.active {
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-logo { height: 50px; width: auto; }
 header.active .brand-logo { height: 45px; }
+/* Navy logo on the white header, white logo over the dark home-page hero */
+.logo-on-dark { display: none; }
+header:not(.active) .logo-on-light { display: none; }
+header:not(.active) .logo-on-dark { display: block; }
 .brand span { color: var(--gold); }
 header.active .brand { color: var(--navy); }
 
@@ -170,6 +174,27 @@ footer a:hover { color: var(--gold); padding-left: 10px; }
 }
 .value-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
 .value-card h3 { color: var(--navy); font-size: 1.8rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+
+/* --- SEND IT ACRONYM (ABOUT PAGE) --- */
+.acronym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; margin-top: 60px; }
+.acronym-card { background: var(--white); border-top: 6px solid var(--navy); padding: 36px 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); text-align: left; transition: var(--transition-ultra); }
+.acronym-card:hover { transform: translateY(-8px); border-top-color: var(--gold); }
+.acronym-card .letter { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+.acronym-card h3 { color: var(--navy); font-size: 1.5rem; margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+.acronym-card p { font-size: 1.05rem; color: var(--text-muted); margin: 0; }
+
+/* --- LEADERSHIP BIO (ABOUT PAGE) --- */
+.leader-grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
+.leader-title { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 0.9rem; margin-bottom: 25px; }
+.leader-bio p { font-size: 1.1rem; margin-bottom: 18px; text-align: left; }
+
+/* --- PILLARS (IMPACT PAGE) --- */
+.pillar-num { color: var(--gold); text-transform: uppercase; letter-spacing: 4px; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; }
+.pillar-tagline { font-size: 1.15rem; font-weight: 700; color: var(--navy) !important; letter-spacing: 1px; margin-bottom: 15px; }
+.pillar-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
+.pillar-cols h4 { color: var(--navy); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; }
+.pillar-cols ul { margin: 0; padding-left: 20px; color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+@media (max-width: 768px) { .pillar-cols { grid-template-columns: 1fr; } }
 
 /* --- PROGRAMS/IMPACT LIST --- */
 .impact-list { display: flex; flex-direction: column; gap: 60px; margin-top: 40px; }
