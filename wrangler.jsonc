@@ -1,0 +1,14 @@
+// Cloudflare Worker config for senditleaders.com (deployed by Workers Builds from GitHub main).
+// The website files in this folder are the static assets; src/worker.js only handles /api/*.
+// Secrets for the contact form live in Cloudflare, never in this repo.
+{
+  "name": "senditleaders",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

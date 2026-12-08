@@ -83,11 +83,19 @@
                     <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
                 </div>
 
+                <!-- Spam trap: hidden from people, bots fill it in -->
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
                 <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
                 <div id="form-status" style="text-align: center; margin-top: 15px; display: none;"></div>
             </form>
 
             <script>
+                // Sends through SEND IT's own Microsoft 365 (see functions/api/contact.js).
+                const formStarted = Date.now();
                 document.getElementById('contact-form').addEventListener('submit', async function(e) {
                     e.preventDefault();
                     const btn = document.getElementById('submit-btn');
@@ -98,24 +106,24 @@
                     btn.style.opacity = '0.6';
 
                     const data = {
-                        'First Name': document.getElementById('fname').value,
-                        'Last Name': document.getElementById('lname').value,
-                        'Email': document.getElementById('email').value,
-                        'Reason for Contact': document.getElementById('subject').value,
-                        'Message': document.getElementById('message').value,
-                        '_subject': 'New Contact from SendItLeaders.com',
-                        '_captcha': 'false',
-                        '_template': 'box'
+                        firstName: document.getElementById('fname').value,
+                        lastName: document.getElementById('lname').value,
+                        email: document.getElementById('email').value,
+                        reason: document.getElementById('subject').value,
+                        message: document.getElementById('message').value,
+                        website: document.getElementById('website').value,
+                        started: formStarted
                     };
 
                     try {
-                        const res = await fetch('https://formsubmit.co/ajax/info@senditleaders.com', {
+                        const res = await fetch('/api/contact', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: JSON.stringify(data)
                         });
+                        const result = await res.json().catch(() => ({}));
 
-                        if (res.ok) {
+                        if (res.ok && result.ok === true) {
                             status.style.display = 'block';
                             status.innerHTML = '<p style="color: var(--gold); font-weight: 700; font-size: 1.2rem;">Message Sent Successfully!</p><p style="color: var(--text-muted);">We\'ll get back to you as soon as possible.</p>';
                             document.getElementById('contact-form').reset();
