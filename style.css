@@ -262,6 +262,15 @@ textarea.form-control { resize: vertical; min-height: 150px; }
     opacity: 0.7;
 }
 
+/* --- THREE PILLARS (HOME PAGE) --- */
+.pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px; max-width: 1400px; margin: 60px auto 0; }
+.pillar-card { display: flex; flex-direction: column; text-decoration: none; background: var(--white); padding: 45px 38px; border-top: 6px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.06); transition: var(--transition-ultra); text-align: left; }
+.pillar-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); border-top-color: var(--navy); }
+.pillar-card h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 1.9rem; line-height: 1.15; margin-bottom: 10px; }
+.pillar-card p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; }
+.pillar-card .pillar-tagline { margin-bottom: 14px; font-size: 1rem; }
+.pillar-link { margin-top: auto; padding-top: 22px; color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; }
+
 /* --- TESTIMONIALS --- */
 .testimonials-grid {
     display: grid;
@@ -460,3 +469,32 @@ textarea.form-control { resize: vertical; min-height: 150px; }
     .inner-masthead { height: 45vh; }
     .masthead { height: 85vh; }
 }
+/* --- RESPONSIVE POLISH: text and columns scale smoothly between phone and desktop --- */
+h2 { font-size: clamp(2rem, 0.6rem + 4.7vw, 4.8rem); }
+.hero-inner h1 { font-size: clamp(2.1rem, 0.4rem + 7.3vw, 7.5rem); }
+.inner-hero-inner h1 { font-size: clamp(2rem, 0.5rem + 5.6vw, 5.5rem); }
+.intro-word { font-size: clamp(2.4rem, 6vw, 5rem); }
+.word-4 { font-size: clamp(2.6rem, 6.5vw, 5.5rem); }
+.modern-grid { gap: clamp(40px, 6vw, 100px); }
+/* Keep "SEND IT LEADERS" visible next to the logo at every width */
+@media (max-width: 1280px) {
+    .brand { font-size: 1.7rem; letter-spacing: -1px; }
+    .brand span { font-size: inherit; }
+}
+@media (max-width: 480px) { .brand { font-size: 1.25rem; gap: 8px; } }
+/* Give page: the donation form needs real width, so stack it under the text until there is room */
+.give-grid { grid-template-columns: minmax(0, 1fr) minmax(480px, 1.1fr); }
+@media (max-width: 1200px) {
+    .give-grid { grid-template-columns: 1fr; }
+    .give-grid .content-side { text-align: center; max-width: 820px; margin: 0 auto; }
+    .give-grid .content-side .divider-gold { margin: 0 auto 40px; }
+    .give-grid .form-wrapper { margin: 0 auto !important; max-width: 760px; }
+}
+/* SEEK / ENGAGE / NOURISH / DIRECT ribbon: scale down smoothly, then a centered 2x2 grid on small screens */
+.impact-ribbon { font-size: clamp(1rem, 0.3rem + 1.9vw, 2.2rem); letter-spacing: clamp(3px, 1vw, 15px); }
+@media (max-width: 768px) {
+    .impact-ribbon { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; text-align: center; padding: 28px 10px; }
+}
+/* Home pillars: three across on wide screens, one centered column on tablets and phones (no orphan card) */
+.pillars-grid { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+@media (max-width: 900px) { .pillars-grid { grid-template-columns: 1fr; max-width: 560px; } }
