@@ -498,3 +498,12 @@ h2 { font-size: clamp(2rem, 0.6rem + 4.7vw, 4.8rem); }
 /* Home pillars: three across on wide screens, one centered column on tablets and phones (no orphan card) */
 .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
 @media (max-width: 900px) { .pillars-grid { grid-template-columns: 1fr; max-width: 560px; } }
+/* Second leader bio: photo on the right on wide screens, photo first when stacked */
+.leader-grid-alt { margin-top: clamp(60px, 8vw, 120px); grid-template-columns: 1.2fr 0.8fr; }
+.leader-grid-alt .img-frame { order: 2; }
+.leader-grid-alt .img-frame img { box-shadow: -60px 60px 0 var(--gold); }
+@media (max-width: 1024px) {
+    .leader-grid-alt { grid-template-columns: 1fr; }
+    .leader-grid-alt .img-frame { order: 0; max-width: 420px; margin: 0 auto; }
+    .leader-grid-alt .img-frame img { box-shadow: -20px 20px 0 var(--gold); }
+}
