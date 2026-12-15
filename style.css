@@ -507,3 +507,17 @@ h2 { font-size: clamp(2rem, 0.6rem + 4.7vw, 4.8rem); }
     .leader-grid-alt .img-frame { order: 0; max-width: 420px; margin: 0 auto; }
     .leader-grid-alt .img-frame img { box-shadow: -20px 20px 0 var(--gold); }
 }
+/* Photos keep their natural shape on every screen. The width/height attributes on the
+   headshots reserve space while loading; height:auto stops the browser from using the
+   720px/750px height literally once the image is narrower than 600px (the phone "stretch"). */
+.img-frame img { display: block; max-width: 100%; height: auto; }
+@media (max-width: 1024px) {
+    .leader-grid .img-frame { max-width: 420px; margin: 0 auto; width: 100%; }
+    .img-frame img { box-shadow: 20px 20px 0 var(--gold); }
+    .leader-grid-alt .img-frame img { box-shadow: -20px 20px 0 var(--gold); }
+}
+@media (max-width: 480px) {
+    /* Smaller gold offset so it doesn't push past the screen edge */
+    .img-frame img { box-shadow: 12px 12px 0 var(--gold); }
+    .leader-grid-alt .img-frame img { box-shadow: -12px 12px 0 var(--gold); }
+}
